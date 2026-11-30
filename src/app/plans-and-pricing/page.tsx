@@ -31,23 +31,23 @@ export default function Page() {
     <>
       <Header />
 
-      <section className="price-banner">
-        <div className="container-fluid">
-          <div className="row flex-column-reverse flex-md-row">
-            <div className="col-lg-7 col-md-7 col-12 order-md-first">
+      <section className="price-banner mb">
+        <div className="container">
+          <div className="row align-items-center">
+            <div className="col-lg-7 col-12">
               <div className="price-txt">
-                <h2>
+                <h1 id="career-page">
                   The Perfect Balance of Personal Attention and Peer
                   Collaboration.
-                </h2>
-                <p className="d-none d-lg-flex">
+                </h1>
+                <p>
                   Most parents believe the goal of tutoring is to master a
                   subject. But the true challenge of a Cambridge education lies
                   deeper—it&apos;s in learning to analyze, debate, and defend a
                   perspective with confidence. That is the deeper value your
                   investment delivers.
                 </p>
-                <p className="d-none d-lg-flex">
+                <p>
                   Give your child the confidence to excel with expert-led online
                   Micro Classes in English, Math, and Science, designed for
                   focused, small-group learning.
@@ -65,17 +65,18 @@ export default function Page() {
                 </a>
               </div>
             </div>
-            <div className="col-lg-5 col-md-5 col-12 order-md-last">
-              <div className="price-img">
-                <Image
-                  src="/assets/img/peer.png"
-                  alt="Right arrow"
-                  width={800}
-                  height={500}
-                />
-              </div>
-            </div>
           </div>
+        </div>
+
+        {/* Desktop Image: Totally right-aligned flush against screen edge (Hidden on mobile) */}
+        <div className="price-img-desktop d-none d-lg-block">
+          <Image
+            src="/assets/img/peer.png"
+            alt="Peer collaboration"
+            width={736}
+            height={530}
+            priority
+          />
         </div>
       </section>
 
