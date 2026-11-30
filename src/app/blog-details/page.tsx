@@ -8,9 +8,11 @@ import Footer from "../component/footer/Footer";
 // import BootstrapClient from '../BootstrapClient';
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import StickyFooter from "../component/StickyFooter";
 
 export default function Page() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
 
   const handleClickOpen = () => {
@@ -42,13 +44,41 @@ export default function Page() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form Data Submitted: ", formData);
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          stage: formData.service,
+          message: formData.message,
+          source: "Blog Details Page",
+        }),
+      });
 
-    // 👉 Yaha aap API call kar sakte ho (fetch/axios ke through)
-    // Example:
-    // fetch("/api/contact", { method: "POST", body: JSON.stringify(formData) });
+      if (response.ok) {
+        setFormData({
+          name: "",
+          phone: "",
+          email: "",
+          service: "",
+          message: "",
+        });
+        router.push("/thankyou");
+      } else {
+        console.error("❌ Error submitting form:", response.statusText);
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("🚨 Network error:", error);
+      alert("Network error. Please try again later.");
+    }
   };
   useEffect(() => {
     const stepBoxes = document.querySelectorAll<HTMLDivElement>(".step-box");

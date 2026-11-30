@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
     Button,
     Dialog,
@@ -28,6 +29,7 @@ type PopupFormProps = {
 };
 
 export default function PopupForm({ open, handleClose }: PopupFormProps) {
+    const router = useRouter();
     const [formData, setFormData] = React.useState({
         name: "",
         email: "",
@@ -69,12 +71,15 @@ export default function PopupForm({ open, handleClose }: PopupFormProps) {
     setSuccess(false);
 
     try {
-        const res = await fetch("https://studymonks.com/api/leads.php", {
+        const res = await fetch("/api/leads", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify(formData),
+            body: JSON.stringify({
+                ...formData,
+                source: "Free Trial Popup Form",
+            }),
         });
 
         if (!res.ok) {
@@ -93,6 +98,7 @@ export default function PopupForm({ open, handleClose }: PopupFormProps) {
             message: "",
         });
         handleClose(); // popup close
+        router.push("/thankyou");
     } catch (err: unknown) {
         console.error(err);
         if (err instanceof Error) {

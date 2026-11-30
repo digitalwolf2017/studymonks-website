@@ -1,53 +1,89 @@
 "use client";
-import Image from 'next/image';
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-
+import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function ThankYouPage() {
   const router = useRouter();
+  const [seconds, setSeconds] = useState(5);
 
   useEffect(() => {
-    // Optional: Auto redirect to homepage after 8 seconds
+    const interval = setInterval(() => {
+      setSeconds((prev) => (prev > 1 ? prev - 1 : 1));
+    }, 1000);
+
     const timer = setTimeout(() => {
       router.push("/");
     }, 5000);
-    return () => clearTimeout(timer);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timer);
+    };
   }, [router]);
 
   return (
     <div
-      className="d-flex flex-column justify-content-center align-items-center vh-100 text-center bg-light"
+      className="d-flex flex-column justify-content-center align-items-center min-vh-100 text-center px-3"
       style={{
-        background: "#eef2ff",
-        color: "#fff",
+        background: "linear-gradient(135deg, #f0f4ff 0%, #eef2ff 100%)",
       }}
     >
-      <div className="card shadow-lg border-0 p-5" style={{ borderRadius: "1.5rem", maxWidth: "600px" }}>
+      <div
+        className="card shadow-lg border-0 p-4 p-md-5"
+        style={{ borderRadius: "1.5rem", maxWidth: "560px", width: "100%", background: "#ffffff" }}
+      >
         <div className="card-body">
-          <Image
-            src="https://cdn-icons-png.flaticon.com/512/190/190411.png"
-            alt="Thank You"
-            className="mb-4"
-            width={100} height={100}
-            style={{ width: "100px" }}
-          />
-          <h2 className="fw-bold mb-3 text-dark">Thank You!</h2>
-          <p className="lead text-muted">
-            Your application has been successfully submitted. Our team will get back to you soon.
+          <div
+            className="d-inline-flex justify-content-center align-items-center mb-4"
+            style={{
+              width: "88px",
+              height: "88px",
+              borderRadius: "50%",
+              background: "#ecfdf5",
+              color: "#10b981",
+            }}
+          >
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+
+          <h2 className="fw-bold mb-3" style={{ color: "#182C74", fontSize: "28px" }}>
+            Thank You!
+          </h2>
+          <p className="lead text-muted mb-4" style={{ fontSize: "16px", lineHeight: "1.6" }}>
+            Your details have been successfully submitted. Our academic counselor will get in touch with you shortly.
           </p>
 
-          <button
-            onClick={() => router.push("/")}
-            className="btn btn-primary btn-lg mt-4 px-5"
-            style={{ borderRadius: "50px" }}
+          <Link
+            href="/"
+            className="btn btn-lg px-5 text-white fw-semibold"
+            style={{
+              borderRadius: "50px",
+              backgroundColor: "#182C74",
+              border: "none",
+              boxShadow: "0 4px 14px rgba(24, 44, 116, 0.25)",
+            }}
           >
-            Go to Home
-          </button>
+            Back to Home
+          </Link>
         </div>
       </div>
 
-      <p className="mt-4 small text-white-50">Redirecting to homepage in 8 seconds...</p>
+      <p className="mt-4 small" style={{ color: "#64748b" }}>
+        Redirecting to homepage in {seconds} seconds...
+      </p>
     </div>
   );
 }

@@ -12,10 +12,12 @@ import FullWidthImageSection from "../component/FullWidthImageSection";
 import { Button } from "@mui/material";
 import PrimaryAccordion from "./PrimaryAccordion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import StickyFooter from "../component/StickyFooter";
 import Mentor from "./Mentor";
 
 export default function Page() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
 
   const handleClickOpen = () => {
@@ -51,18 +53,20 @@ export default function Page() {
     e.preventDefault();
     // console.log (formData)
     try {
-      const response = await fetch("https://studymonks.com/api/leads.php", {
+      const response = await fetch("/api/leads", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          source: "Cambridge Primary Page",
+        }),
       });
 
       if (response.ok) {
         const result = await response.json();
         console.log("✅ Form submitted successfully:", result);
-        alert("Form submitted successfully!");
         // Reset form
         setFormData({
           name: "",
@@ -71,6 +75,7 @@ export default function Page() {
           stage: "",
           message: "",
         });
+        router.push("/thankyou");
       } else {
         console.error("❌ Error submitting form:", response.statusText);
         alert("Something went wrong. Please try again.");
