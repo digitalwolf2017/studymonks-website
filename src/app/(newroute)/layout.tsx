@@ -12,7 +12,7 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Study Monk",
+  title: "Study Monks",
   description: "Learning platform",
 };
 

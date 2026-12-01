@@ -282,7 +282,7 @@ export default function SubscriptionClient() {
         key: orderData.key, // Ensure your API returns the key or use env variable
         amount: orderData.amount, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
         currency: orderData.currency,
-        name: "Study Monk",
+        name: "Study Monks",
         description: "Subscription Payment",
         order_id: orderData.order_id,
         prefill: {
