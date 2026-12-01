@@ -191,6 +191,15 @@ function Header() {
                         Plans & Pricing
                       </Link>
                     </li>
+                    <li className="nav-item">
+                      <Link
+                        className="nav-link"
+                        href="/faq"
+                        onClick={() => setNavCollapse(false)}
+                      >
+                        FAQ
+                      </Link>
+                    </li>
 
                     {/* <li>
                       <Link className="nav-link" href="/login">Login</Link>
